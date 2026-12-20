@@ -440,6 +440,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       color: #746449; line-height: 1.4;
     }
     .preview[hidden] { display: none; }
+    .preview.is-final { color: var(--forest); }
+    .preview.is-final::before { background: var(--forest); }
     .preview::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #bf9655; flex: none; }
     .divider {
       display: flex; align-items: center; justify-content: center; gap: 15px;
@@ -619,7 +621,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <span class="paper-corner corner-br" aria-hidden="true"></span>
       <div class="paper-top">
         <time datetime="2026-12">Aranjuez, diciembre de 2026</time>
-        <span class="preview" id="preview">Lista incompleta</span>
+        <span class="preview is-final" id="preview">Lista definitiva</span>
       </div>
       <div class="divider" aria-hidden="true"><span>✧</span></div>
 
@@ -631,6 +633,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <p>Para empezar, me vendría bien renovar un poco el armario. Me gustaría <button class="gift-link" type="button" data-gift="sobrecamisa" aria-haspopup="dialog">una sobrecamisa de cuadros grandes</button>, de esas que quedan bien con casi todo, y <button class="gift-link" type="button" data-gift="chandal" aria-haspopup="dialog">unos pantalones de chándal de algodón</button>, uno gris oscuro y otro negro, con elástico en los tobillos, para esos días en los que apetece estar cómodo.</p>
         <p>Y con las horas que paso delante del ordenador, me vendría genial <button class="gift-link" type="button" data-gift="raton" aria-haspopup="dialog">un ratón Logitech MX Vertical</button>. ¡No podía faltar algo de tecnología!</p>
         <p>También me gustaría tener <button class="gift-link" type="button" data-gift="libreta-digital" aria-haspopup="dialog">una libreta digital o una tablet con lápiz</button> para tomar notas, organizar mejor todas las cosas que tengo en la cabeza y ser un poco más productivo. Tengo dos opciones que me gustan, así que os las dejo por orden de preferencia.</p>
+        <p>Y por cambiar un poco, también me haría mucha ilusión <button class="gift-link" type="button" data-gift="escapada" aria-haspopup="dialog">una escapada o un circuito de spa con Bea</button>, para salir de la rutina y tener algo de tiempo para nosotros, o <button class="gift-link" type="button" data-gift="gastronomia" aria-haspopup="dialog">una experiencia gastronómica</button>. Una buena comida o cena en pareja, con amigos o con la familia siempre es un buen regalo.</p>
         <p>Por supuesto, no hace falta que me regaléis todo esto. Lo que más deseo esta Navidad es que mi familia y mis amigos tengan salud, paz y amor, y que podamos seguir disfrutando juntos de las risas, las sobremesas y todos esos buenos momentos.</p>
         <p>Y, a cambio, os prometo que el año que viene voy a tener más paciencia, voy a cuidar mejor de los que me quieren y voy a estar más centrado en las cosas que de verdad importan. Ese es el regalo que quiero haceros yo.</p>
         <div class="signature-block">
@@ -670,7 +673,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       IMPORTANTE: GitHub Pages es público por defecto. No incluyas datos
       sensibles, direcciones privadas, contraseñas ni información de pago.
     */
-    const BORRADOR = true;
+    const BORRADOR = false;
     const REGALOS = {
   "sobrecamisa": {
     "nombre": "Sobrecamisa de cuadros grandes",
@@ -778,6 +781,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
     ],
     "notas": "Precios orientativos. Las ofertas y los anuncios pueden cambiar o agotarse."
+  },
+  "escapada": {
+    "nombre": "Una escapada o circuito de spa con Bea",
+    "descripcion": "Me gustaría disfrutar de un rato juntos, salir de la rutina y dedicarnos algo de tiempo. Puede ser una escapada en pareja o simplemente un circuito de spa.",
+    "imagenes": [],
+    "detalles": [],
+    "enlaces": []
+  },
+  "gastronomia": {
+    "nombre": "Una experiencia gastronómica",
+    "descripcion": "Una buena comida o cena, en pareja, con amigos o con la familia. Lo importante es disfrutar de la compañía y pasar un buen rato juntos.",
+    "imagenes": [],
+    "detalles": [],
+    "enlaces": []
   }
 };
 
@@ -790,7 +807,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const notes = document.getElementById('gift-notes');
     const links = document.getElementById('gift-links');
     const closeButton = document.getElementById('modal-close');
-    document.getElementById('preview').hidden = !BORRADOR;
+    const listStatus = document.getElementById('preview');
+    listStatus.textContent = BORRADOR ? 'Lista incompleta' : 'Lista definitiva';
+    listStatus.classList.toggle('is-final', !BORRADOR);
 
     let previousFocus = null;
     let previousOverflow = '';
