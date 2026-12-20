@@ -556,6 +556,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     .gift-links a:hover { background: #265746; }
     .gift-links a::after { content: '↗'; font-size: 1.15rem; }
+    .gift-options { display: grid; gap: 14px; margin: 20px 0 0; }
+    .gift-options[hidden] { display: none; }
+    .gift-option { border: 1px solid #d6c6a7; border-radius: 7px; padding: 18px; background: #f9f4e9; }
+    .gift-option .option-preference { margin: 0 0 5px; font: 700 .76rem/1.45 var(--sans); letter-spacing: .035em; color: var(--gold-dark); }
+    .gift-option h3 { margin: 0; color: var(--forest); font: 700 1.85rem/1.08 var(--serif); }
+    .gift-option > p:not(.option-preference) { margin: 9px 0 13px; font-size: .91rem; }
+    .gift-option .gift-links { margin: 0; }
+    .gift-option .gift-links a { font-size: .82rem; padding: 10px 12px; }
+    .gift-option .gift-links a::after { flex: none; }
     @media (max-width: 600px) {
       .hero { padding: 34px 18px 27px; }
       .emblem { margin-bottom: 12px; }
@@ -621,6 +630,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <p>Pero bueno, por si todavía queda algún hueco debajo del árbol, aquí van unas cuantas ideas para estas Navidades.</p>
         <p>Para empezar, me vendría bien renovar un poco el armario. Me gustaría <button class="gift-link" type="button" data-gift="sobrecamisa" aria-haspopup="dialog">una sobrecamisa de cuadros grandes</button>, de esas que quedan bien con casi todo, y <button class="gift-link" type="button" data-gift="chandal" aria-haspopup="dialog">unos pantalones de chándal de algodón</button>, uno gris oscuro y otro negro, con elástico en los tobillos, para esos días en los que apetece estar cómodo.</p>
         <p>Y con las horas que paso delante del ordenador, me vendría genial <button class="gift-link" type="button" data-gift="raton" aria-haspopup="dialog">un ratón Logitech MX Vertical</button>. ¡No podía faltar algo de tecnología!</p>
+        <p>También me gustaría tener <button class="gift-link" type="button" data-gift="libreta-digital" aria-haspopup="dialog">una libreta digital o una tablet con lápiz</button> para tomar notas, organizar mejor todas las cosas que tengo en la cabeza y ser un poco más productivo. Tengo dos opciones que me gustan, así que os las dejo por orden de preferencia.</p>
         <p>Por supuesto, no hace falta que me regaléis todo esto. Lo que más deseo esta Navidad es que mi familia y mis amigos tengan salud, paz y amor, y que podamos seguir disfrutando juntos de las risas, las sobremesas y todos esos buenos momentos.</p>
         <p>Y, a cambio, os prometo que el año que viene voy a tener más paciencia, voy a cuidar mejor de los que me quieren y voy a estar más centrado en las cosas que de verdad importan. Ese es el regalo que quiero haceros yo.</p>
         <div class="signature-block">
@@ -642,6 +652,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="modal-gallery" id="gift-gallery" hidden></div>
       <p id="gift-description"></p>
       <dl class="modal-meta" id="gift-meta" hidden></dl>
+      <div class="gift-options" id="gift-options" hidden></div>
       <p class="gift-notes" id="gift-notes" hidden></p>
       <div class="gift-links" id="gift-links" hidden></div>
     </div>
@@ -730,6 +741,43 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     "detalles": [],
     "notas": "",
     "enlaces": []
+  },
+  "libreta-digital": {
+    "nombre": "Libreta digital para tomar notas",
+    "descripcion": "Algo que me ayude a llevar al día mis notas, tareas e ideas, sin tener que ir acumulando papeles. Con cualquiera de estas dos opciones me doy por contento; no necesito las dos.",
+    "opciones": [
+      {
+        "nombre": "Lenovo Tab M11",
+        "preferencia": "1. Mi primera opción",
+        "descripcion": "La que más me interesa por su versatilidad: tomar apuntes a mano, organizar tareas, consultar documentos y usar aplicaciones de productividad. Preferiblemente la versión de 8 GB de RAM y 128 GB de almacenamiento, con lápiz y funda.",
+        "enlaces": [
+          {
+            "texto": "MediaMarkt · 161 € (sin stock al consultar)",
+            "url": "https://www.mediamarkt.es/es/product/_tablet-lenovo-tab-m11-gris-128gb-wifi-11-wuxga-8gb-ram-mediatek-helio-g88-android-incluye-lapiz-y-funda-1575664.html"
+          },
+          {
+            "texto": "Wallapop · 150 € (con lápiz y fundas)",
+            "url": "https://es.wallapop.com/item/lenovo-tab-m11-8gb-128gb-con-lapiz-1323341194"
+          },
+          {
+            "texto": "RealCash · 155,95 € (segunda mano)",
+            "url": "https://realcash.es/tablet-lenovo-tab-m11-8gb-ram-128gb-gris-lapiz-caja-funda/"
+          }
+        ]
+      },
+      {
+        "nombre": "Kindle Scribe",
+        "preferencia": "2. Mi segunda opción",
+        "descripcion": "Una libreta de tinta electrónica de 10,2 pulgadas para escribir y leer sin distracciones. Me vale de segunda mano, siempre que esté en buen estado e incluya el lápiz digital.",
+        "enlaces": [
+          {
+            "texto": "Wallapop · 150 € (16 GB, lápiz y funda)",
+            "url": "https://es.wallapop.com/item/amazon-kindle-scribe-16gb-10-2-1332574476"
+          }
+        ]
+      }
+    ],
+    "notas": "Precios orientativos. Las ofertas y los anuncios pueden cambiar o agotarse."
   }
 };
 
@@ -738,6 +786,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const description = document.getElementById('gift-description');
     const gallery = document.getElementById('gift-gallery');
     const meta = document.getElementById('gift-meta');
+    const options = document.getElementById('gift-options');
     const notes = document.getElementById('gift-notes');
     const links = document.getElementById('gift-links');
     const closeButton = document.getElementById('modal-close');
@@ -770,6 +819,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       dd.textContent = value;
       row.append(dt, dd);
       meta.append(row);
+    }
+
+    function renderLinks(entries, container) {
+      container.replaceChildren();
+      (entries || []).forEach(entry => {
+        const href = safeHttpUrl(entry.url);
+        if (!href) return;
+        const link = document.createElement('a');
+        link.href = href;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = entry.texto || 'Ver regalo';
+        link.setAttribute('aria-label', link.textContent + ' (abre en una nueva pestaña)');
+        container.append(link);
+      });
+      container.hidden = !container.children.length;
     }
 
     function openGift(id, trigger) {
@@ -816,19 +881,25 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
       notes.textContent = gift.notas || '';
       notes.hidden = !gift.notas;
-      links.replaceChildren();
-      (gift.enlaces || []).forEach(entry => {
-        const href = safeHttpUrl(entry.url);
-        if (!href) return;
-        const link = document.createElement('a');
-        link.href = href;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.textContent = entry.texto || 'Ver regalo';
-        link.setAttribute('aria-label', link.textContent + ' (abre en una nueva pestaña)');
-        links.append(link);
+      renderLinks(gift.enlaces, links);
+      options.replaceChildren();
+      (gift.opciones || []).forEach(option => {
+        const section = document.createElement('section');
+        section.className = 'gift-option';
+        const preference = document.createElement('p');
+        preference.className = 'option-preference';
+        preference.textContent = option.preferencia;
+        const heading = document.createElement('h3');
+        heading.textContent = option.nombre;
+        const detail = document.createElement('p');
+        detail.textContent = option.descripcion;
+        const optionLinks = document.createElement('div');
+        optionLinks.className = 'gift-links';
+        renderLinks(option.enlaces, optionLinks);
+        section.append(preference, heading, detail, optionLinks);
+        options.append(section);
       });
-      links.hidden = !links.children.length;
+      options.hidden = !options.children.length;
 
       previousOverflow = document.body.style.overflow;
       dialog.showModal();
